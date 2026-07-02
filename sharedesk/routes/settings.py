@@ -14,6 +14,7 @@ EDITABLE_KEYS = {
     "enable_qr_code",
     "enable_device_presence",
     "enable_auto_clipboard",
+    "enable_shared_clipboard",
     "lan_only",
     "theme",
 }

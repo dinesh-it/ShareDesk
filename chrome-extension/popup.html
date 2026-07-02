@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShareDesk Clipboard Sync</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      width: 300px;
+      background: #fff;
+      color: #1a1a1a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #1e1e1e; color: #e0e0e0; }
+      .card { background: #2a2a2a; border-color: #3a3a3a; }
+      input, select { background: #333; color: #e0e0e0; border-color: #555; }
+      input::placeholder { color: #888; }
+      .status-bar { background: #2a2a2a; border-color: #3a3a3a; }
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      header { border-color: #3a3a3a; }
+    }
+
+    header svg { flex-shrink: 0; }
+
+    header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    header span {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    @media (prefers-color-scheme: dark) { label { color: #aaa; } }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .15s;
+    }
+
+    input:focus { border-color: #4a90e2; }
+
+    .row { display: flex; gap: 8px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-label { font-size: 13px; font-weight: 500; }
+
+    /* Toggle switch */
+    .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0;
+      background: #ccc; border-radius: 20px; cursor: pointer;
+      transition: background .2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 14px; width: 14px;
+      left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%;
+      transition: transform .2s;
+    }
+    input:checked + .slider { background: #4a90e2; }
+    input:checked + .slider::before { transform: translateX(16px); }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #e5e5e5;
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot-green { background: #22c55e; }
+    .dot-red   { background: #ef4444; }
+    .dot-gray  { background: #9ca3af; }
+
+    .last-sync { font-size: 11px; color: #888; margin-left: auto; }
+
+    button {
+      width: 100%;
+      padding: 7px;
+      border: none;
+      border-radius: 6px;
+      background: #4a90e2;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    button:hover { background: #357abd; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: transparent;
+      color: #4a90e2;
+      border: 1px solid #4a90e2;
+    }
+    .btn-secondary:hover { background: #eaf2fd; }
+
+    footer {
+      padding: 8px 14px;
+      border-top: 1px solid #e5e5e5;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+    }
+
+    @media (prefers-color-scheme: dark) { footer { border-color: #3a3a3a; } }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4a90e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="4" rx="1"/>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      <path d="M9 12h6M9 16h4"/>
+    </svg>
+    <div>
+      <h1>ShareDesk Sync</h1>
+      <span>Clipboard across devices</span>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="toggle-row">
+      <span class="toggle-label">Enable sync</span>
+      <label class="switch">
+        <input type="checkbox" id="enabledToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div id="statusBar" class="status-bar">
+      <span class="dot dot-gray" id="statusDot"></span>
+      <span id="statusText">Not configured</span>
+      <span class="last-sync" id="lastSync"></span>
+    </div>
+
+    <div>
+      <label for="serverUrl">ShareDesk Server URL</label>
+      <input type="url" id="serverUrl" placeholder="http://192.168.1.x:8383">
+    </div>
+
+    <div>
+      <label for="password">Password (if enabled)</label>
+      <input type="password" id="password" placeholder="Leave blank if no password set">
+    </div>
+
+    <div>
+      <label for="deviceName">Device Name</label>
+      <input type="text" id="deviceName" placeholder="e.g. Office PC, MacBook">
+    </div>
+
+    <div class="row">
+      <button id="saveBtn">Save</button>
+      <button id="syncBtn" class="btn-secondary">Sync Now</button>
+    </div>
+  </div>
+
+  <footer>Polls every 5 seconds &bull; Only latest item synced</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

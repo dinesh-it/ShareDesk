@@ -28,6 +28,8 @@ def create_app():
 
     db.init_app(app)
     csrf.init_app(app)
+    csrf.exempt("sharedesk.routes.shared_clipboard.get_shared")
+    csrf.exempt("sharedesk.routes.shared_clipboard.set_shared")
     app.jinja_env.globals["csrf_token"] = generate_csrf
 
     with app.app_context():
@@ -42,6 +44,7 @@ def create_app():
     from .routes.qrcode_route import qrcode_bp
     from .routes.search import search_bp
     from .routes.devices import devices_bp
+    from .routes.shared_clipboard import shared_clipboard_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(pages_bp)
@@ -51,6 +54,7 @@ def create_app():
     app.register_blueprint(qrcode_bp)
     app.register_blueprint(search_bp)
     app.register_blueprint(devices_bp)
+    app.register_blueprint(shared_clipboard_bp)
 
     from .auth import register_auth_guard
 

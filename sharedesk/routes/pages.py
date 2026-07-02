@@ -11,6 +11,7 @@ def _common_context():
         "enable_qr_code": Setting.get_bool("enable_qr_code", True),
         "enable_device_presence": Setting.get_bool("enable_device_presence", False),
         "enable_auto_clipboard": Setting.get_bool("enable_auto_clipboard", False),
+        "enable_shared_clipboard": Setting.get_bool("enable_shared_clipboard", False),
         "theme": Setting.get("theme", "auto"),
         "password_enabled": Setting.get_bool("password_enabled", False),
     }

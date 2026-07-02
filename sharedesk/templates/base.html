@@ -8,6 +8,7 @@
   <meta name="app-theme" content="{{ theme }}">
   <meta name="device-presence" content="{{ 'true' if enable_device_presence else 'false' }}">
   <meta name="auto-clipboard" content="{{ 'true' if enable_auto_clipboard else 'false' }}">
+  <meta name="shared-clipboard" content="{{ 'true' if enable_shared_clipboard else 'false' }}">
   <script>
     (function(){
       var t=localStorage.getItem('sharedesk_theme')||'{{ theme }}';

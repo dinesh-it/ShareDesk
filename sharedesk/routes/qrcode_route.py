@@ -20,6 +20,12 @@ def _lan_ip():
         return socket.gethostname()
 
 
+@qrcode_bp.route("/server-url", methods=["GET"])
+def get_server_url():
+    port = request.host.split(":")[-1] if ":" in request.host else "80"
+    return jsonify({"url": f"http://{_lan_ip()}:{port}"})
+
+
 @qrcode_bp.route("/qrcode", methods=["GET"])
 def get_qrcode():
     if not Setting.get_bool("enable_qr_code", True):

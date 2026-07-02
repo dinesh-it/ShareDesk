@@ -2,8 +2,8 @@ from flask import redirect, request, session, url_for
 
 from .models import Setting
 
-# Endpoints reachable without being logged in.
-EXEMPT_ENDPOINTS = {"auth.login", "static"}
+# Endpoints reachable without being logged in (handle their own auth).
+EXEMPT_ENDPOINTS = {"auth.login", "static", "shared_clipboard_api.get_shared", "shared_clipboard_api.set_shared", "qrcode_api.get_server_url"}
 
 
 def is_authenticated() -> bool:
