@@ -73,18 +73,12 @@ def list_files():
     return jsonify(results)
 
 
-@files_bp.route("/upload", methods=["POST"])
-def upload_files():
-    uploaded = request.files.getlist("files")
-    if not uploaded:
-        return jsonify({"error": "no files provided"}), 400
-
+def _save_uploaded_files(uploaded, device_name):
     max_size_bytes = int(float(Setting.get("max_upload_size_mb", 512) or 512)) * 1024 * 1024
-    device_name = request.headers.get("X-Device-Name") or request.form.get("device_name")
+    upload_dir = _upload_dir()
 
     created = []
     errors = []
-    upload_dir = _upload_dir()
 
     for file_storage in uploaded:
         if not file_storage or not file_storage.filename:
@@ -116,6 +110,17 @@ def upload_files():
         created.append(entry)
 
     db.session.commit()
+    return created, errors
+
+
+@files_bp.route("/upload", methods=["POST"])
+def upload_files():
+    uploaded = request.files.getlist("files")
+    if not uploaded:
+        return jsonify({"error": "no files provided"}), 400
+
+    device_name = request.headers.get("X-Device-Name") or request.form.get("device_name")
+    created, errors = _save_uploaded_files(uploaded, device_name)
 
     status = 201 if created else 400
     return jsonify({

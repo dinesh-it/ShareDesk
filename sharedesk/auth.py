@@ -3,7 +3,7 @@ from flask import redirect, request, session, url_for
 from .models import Setting
 
 # Endpoints reachable without being logged in.
-EXEMPT_ENDPOINTS = {"auth.login", "static"}
+EXEMPT_ENDPOINTS = {"auth.login", "static", "pages.service_worker"}
 
 
 def is_authenticated() -> bool:

@@ -328,6 +328,13 @@
     return meta && meta.getAttribute("content") === "true";
   }
 
+  function initServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initDeviceNameModal();
@@ -338,6 +345,7 @@
       initOnlineDevices();
     }
     initClipboardWatcher();
+    initServiceWorker();
   });
 
   window.ShareDesk = {

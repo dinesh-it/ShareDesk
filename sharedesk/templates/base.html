@@ -8,6 +8,14 @@
   <meta name="app-theme" content="{{ theme }}">
   <meta name="device-presence" content="{{ 'true' if enable_device_presence else 'false' }}">
   <meta name="auto-clipboard" content="{{ 'true' if enable_auto_clipboard else 'false' }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#0d6efd">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ app_title }}">
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.ico') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
   <script>
     (function(){
       var t=localStorage.getItem('sharedesk_theme')||'{{ theme }}';

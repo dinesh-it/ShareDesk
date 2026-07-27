@@ -43,6 +43,8 @@ def create_app():
     from .routes.search import search_bp
     from .routes.devices import devices_bp
 
+    csrf.exempt(pages_bp)
+
     app.register_blueprint(auth_bp)
     app.register_blueprint(pages_bp)
     app.register_blueprint(clipboard_bp)
